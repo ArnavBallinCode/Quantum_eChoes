@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Echo Maze - Educational Game</title>
+    <link rel="stylesheet" href="style_new.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Quantum Echo Maze</h1>
+            <p>Experience the Loschmidt Echo through interactive gameplay</p>
+        </header>
+
+        <div class="info-panel">
+            <div class="education-controls">
+                <button id="toggleEducation" class="education-toggle">
+                    📚 Show Detailed Quantum Physics Explanation
+                </button>
+            </div>
+
+            <div class="quantum-intro" id="quantumIntro" style="display: none;">
+                <h2>🌌 Welcome to the Quantum World!</h2>
+                <div class="intro-section">
+                    <h3>🔬 What is Quantum Mechanics?</h3>
+                    <p><strong>Quantum mechanics</strong> is the physics of the very small - atoms, electrons, and
+                        photons. Unlike our everyday world, quantum systems behave in strange and counterintuitive ways:
+                    </p>
+                    <ul>
+                        <li><strong>Superposition:</strong> Particles can be in multiple states simultaneously</li>
+                        <li><strong>Uncertainty:</strong> We can't know everything about a particle precisely</li>
+                        <li><strong>Entanglement:</strong> Particles can be mysteriously connected across vast distances
+                        </li>
+                        <li><strong>Wave-Particle Duality:</strong> Matter behaves like both waves and particles</li>
+                    </ul>
+                </div>
+
+                <div class="intro-section">
+                    <h3>⚛️ Quantum States and Evolution</h3>
+                    <p>In quantum mechanics, a system's state is described by a <strong>wavefunction</strong> ψ(t). This
+                        mathematical object contains all possible information about the system.</p>
+                    <div class="equation">
+                        <strong>Schrödinger Equation:</strong> iℏ ∂ψ/∂t = Ĥψ
+                    </div>
+                    <p>Where:</p>
+                    <ul>
+                        <li><strong>ψ</strong> = wavefunction (quantum state)</li>
+                        <li><strong>Ĥ</strong> = Hamiltonian (energy operator)</li>
+                        <li><strong>ℏ</strong> = reduced Planck constant</li>
+                        <li><strong>i</strong> = imaginary unit</li>
+                    </ul>
+                    <p>This equation tells us how quantum systems evolve in time - like a "quantum GPS" tracking the
+                        system's journey!</p>
+                </div>
+
+                <div class="intro-section">
+                    <h3>🔄 Time Reversal in Quantum Systems</h3>
+                    <p>Here's where it gets fascinating! The Schrödinger equation is <strong>time-reversible</strong>.
+                        In theory, if we could perfectly reverse time (change Ĥ to -Ĥ), a quantum system should return
+                        exactly to its original state.</p>
+                    <div class="equation">
+                        <strong>Forward Evolution:</strong> ψ(t) = e^(-iĤt/ℏ) ψ(0)<br>
+                        <strong>Backward Evolution:</strong> ψ(2t) = e^(iĤt/ℏ) ψ(t) = ψ(0)
+                    </div>
+                    <p>But here's the catch: <strong>perfect reversal never happens in reality!</strong></p>
+                </div>
+
+                <div class="intro-section">
+                    <h3>🌊 The Loschmidt Echo Explained</h3>
+                    <p>The <strong>Loschmidt Echo</strong> (named after physicist Ludwig Boltzmann's student) measures
+                        how well this time-reversal actually works:</p>
+
+                    <div class="process-steps">
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <div class="step-content">
+                                <strong>Forward Evolution:</strong> System evolves forward for time T
+                                <div class="mini-equation">ψ₁ = e^(-iĤT/ℏ) ψ₀</div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <div class="step-content">
+                                <strong>Time Reversal:</strong> Apply reverse Hamiltonian for time T
+                                <div class="mini-equation">ψ₂ = e^(iĤT/ℏ) ψ₁</div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <div class="step-content">
+                                <strong>Fidelity Measurement:</strong> How close is ψ₂ to original ψ₀?
+                                <div class="mini-equation">F = |⟨ψ₀|ψ₂⟩|²</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p><strong>Perfect system:</strong> F = 1.0 (complete return to original state)<br>
+                        <strong>Real system:</strong> F < 1.0 (imperfect return due to perturbations)</p>
+                </div>
+
+                <div class="intro-section">
+                    <h3>🌪️ Why Perfect Reversal Fails</h3>
+                    <p>In the real world, several factors prevent perfect time reversal:</p>
+                    <ul>
+                        <li><strong>Environmental Decoherence:</strong> Interaction with surroundings</li>
+                        <li><strong>Measurement Disturbance:</strong> Observing the system changes it</li>
+                        <li><strong>Control Imperfections:</strong> We can't perfectly control the Hamiltonian</li>
+                        <li><strong>Quantum Chaos:</strong> Sensitive dependence on initial conditions</li>
+                    </ul>
+                    <div class="equation">
+                        <strong>Fidelity Decay:</strong> F(t) ≈ e^(-t/τ_d)
+                    </div>
+                    <p>Where τ_d is the <strong>decoherence time</strong> - how quickly quantum information is lost.</p>
+                </div>
+
+                <div class="intro-section game-connection">
+                    <h3>🎮 How This Game Demonstrates Quantum Physics</h3>
+                    <p><strong>In our maze game:</strong></p>
+                    <ul>
+                        <li><strong>Your position</strong> = quantum state ψ</li>
+                        <li><strong>Forward moves</strong> = time evolution under Hamiltonian Ĥ</li>
+                        <li><strong>Retracing path</strong> = time reversal under -Ĥ</li>
+                        <li><strong>Red perturbations</strong> = environmental decoherence</li>
+                        <li><strong>Fidelity score</strong> = |⟨ψ₀|ψ_final⟩|²</li>
+                    </ul>
+                    <p>Just like in real quantum systems, small perturbations make it impossible to perfectly retrace
+                        your path!</p>
+                </div>
+
+                <div class="real-world">
+                    <h3>🚀 Real-World Applications</h3>
+                    <p>Understanding the Loschmidt Echo is crucial for:</p>
+                    <ul>
+                        <li><strong>Quantum Computing:</strong> Error correction and fault tolerance</li>
+                        <li><strong>Quantum Control:</strong> Manipulating quantum systems precisely</li>
+                        <li><strong>Fundamental Physics:</strong> Understanding quantum chaos and thermodynamics</li>
+                        <li><strong>Quantum Sensing:</strong> Detecting tiny environmental changes</li>
+                    </ul>
+                </div>
+
+                <div class="game-objectives">
+                    <h3>🎯 Detailed Game Objectives & Mechanics</h3>
+
+                    <div class="objective-section">
+                        <h4>🎮 Your Mission as a Quantum Particle</h4>
+                        <p><strong>You are:</strong> A quantum particle (represented by the blue circle) trapped in a
+                            quantum maze</p>
+                        <p><strong>Your Goal:</strong> Demonstrate the Loschmidt Echo by successfully returning to your
+                            original quantum state</p>
+                        <p><strong>The Challenge:</strong> Environmental decoherence will try to prevent your perfect
+                            return!</p>
+                    </div>
+
+                    <div class="phases-explanation">
+                        <h4>⚡ Phase 1: Forward Quantum Evolution</h4>
+                        <div class="phase-details">
+                            <p><strong>What You Do:</strong></p>
+                            <ul>
+                                <li>Use arrow keys (↑↓←→) to navigate through the maze</li>
+                                <li>You have a limited number of moves (representing finite evolution time T)</li>
+                                <li>Each move represents one quantum time step Δt</li>
+                                <li>Black walls represent potential barriers where your wavefunction cannot exist</li>
+                            </ul>
+                            <p><strong>Physics Happening:</strong> Your quantum state ψ is evolving according to the
+                                Schrödinger equation under Hamiltonian Ĥ</p>
+                            <div class="mini-equation">ψ(t) = e^(-iĤt/ℏ) ψ₀</div>
+                            <p><strong>Game Records:</strong> Every position you visit gets stored as your "quantum
+                                trajectory"</p>
+                        </div>
+
+                        <h4>🔄 Phase 2: Time Reversal (The Loschmidt Echo)</h4>
+                        <div class="phase-details">
+                            <p><strong>What Happens:</strong></p>
+                            <ul>
+                                <li>The game applies the "time-reversed Hamiltonian" (-Ĥ)</li>
+                                <li>Red perturbation tiles suddenly appear throughout the maze</li>
+                                <li>Your forward path becomes visible as green highlights</li>
+                                <li>A yellow target appears at your starting position</li>
+                            </ul>
+                            <p><strong>Your Challenge:</strong></p>
+                            <ul>
+                                <li>Retrace your EXACT forward path step by step</li>
+                                <li>Red perturbations may randomly block your movement (10% chance per red tile)</li>
+                                <li>If blocked, you must find an alternative route</li>
+                                <li>Each correct step increases your fidelity score</li>
+                            </ul>
+                            <p><strong>Physics Happening:</strong> Attempting to reverse time evolution with
+                                environmental decoherence</p>
+                            <div class="mini-equation">ψ(2T) = e^(+iĤT/ℏ) ψ(T) + decoherence effects</div>
+                        </div>
+                    </div>
+
+                    <div class="scoring-explanation">
+                        <h4>📊 Understanding Your Fidelity Score</h4>
+                        <p><strong>Fidelity Formula in Game:</strong></p>
+                        <div class="equation">F = (Number of Correctly Retraced Steps) ÷ (Total Forward Steps)</div>
+
+                        <p><strong>Score Interpretation:</strong></p>
+                        <ul>
+                            <li><strong>F = 1.0 (Perfect!):</strong> You followed your exact path with no deviations -
+                                like an ideal isolated quantum system</li>
+                            <li><strong>F ≥ 0.9 (Excellent):</strong> Minimal decoherence, well-controlled quantum
+                                system</li>
+                            <li><strong>F = 0.7-0.9 (Good):</strong> Some environmental interference, typical of lab
+                                conditions</li>
+                            <li><strong>F = 0.5-0.7 (Challenging):</strong> Significant decoherence, quantum information
+                                partially lost</li>
+                            <li><strong>F < 0.5 (Difficult):</strong> Strong decoherence, quantum behavior becoming
+                                        classical</li>
+                        </ul>
+                    </div>
+
+                    <div class="visual-guide">
+                        <h4>🎨 Visual Elements Guide</h4>
+                        <div class="visual-mapping">
+                            <div class="visual-item">
+                                <span class="visual-icon" style="background: #2196f3; border-radius: 50%;"></span>
+                                <div class="visual-desc">
+                                    <strong>Blue Circle (You):</strong> Quantum particle/wavefunction ψ
+                                    <br><em>Represents your quantum state evolving through space-time</em>
+                                </div>
+                            </div>
+                            <div class="visual-item">
+                                <span class="visual-icon" style="background: #424242;"></span>
+                                <div class="visual-desc">
+                                    <strong>Black Walls:</strong> Infinite potential barriers
+                                    <br><em>Regions where wavefunction amplitude = 0</em>
+                                </div>
+                            </div>
+                            <div class="visual-item">
+                                <span class="visual-icon" style="background: #f44336;"></span>
+                                <div class="visual-desc">
+                                    <strong>Red Perturbations:</strong> Environmental decoherence sources
+                                    <br><em>Random interactions that destroy quantum coherence</em>
+                                </div>
+                            </div>
+                            <div class="visual-item">
+                                <span class="visual-icon" style="background: rgba(129, 199, 132, 0.6);"></span>
+                                <div class="visual-desc">
+                                    <strong>Green Path:</strong> Your quantum trajectory
+                                    <br><em>The path your wavefunction took during forward evolution</em>
+                                </div>
+                            </div>
+                            <div class="visual-item">
+                                <span class="visual-icon" style="background: #ffc107; border-radius: 50%;"></span>
+                                <div class="visual-desc">
+                                    <strong>Yellow Target:</strong> Original quantum state ψ₀
+                                    <br><em>The initial state you're trying to return to</em>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="strategy-tips">
+                        <h4>🧠 Quantum Strategy Tips</h4>
+                        <ul>
+                            <li><strong>Plan Your Forward Path:</strong> Simpler paths are easier to retrace (less
+                                quantum complexity)</li>
+                            <li><strong>Avoid Crowded Areas:</strong> More open spaces = less chance of perturbation
+                                interference</li>
+                            <li><strong>Accept Imperfection:</strong> Just like real quantum systems, perfect fidelity
+                                is nearly impossible</li>
+                            <li><strong>Learn from Failures:</strong> Each attempt teaches you about quantum decoherence
+                            </li>
+                            <li><strong>Experiment with Settings:</strong> Try different perturbation levels to see
+                                decoherence effects</li>
+                        </ul>
+                    </div>
+
+                    <div class="educational-goals">
+                        <h4>🎓 What You'll Learn</h4>
+                        <p>After playing this game, you'll understand:</p>
+                        <ul>
+                            <li>Why quantum computers need error correction</li>
+                            <li>How environmental noise destroys quantum information</li>
+                            <li>The fundamental irreversibility of quantum processes</li>
+                            <li>The connection between microscopic reversibility and macroscopic irreversibility</li>
+                            <li>Why the "arrow of time" exists even in quantum mechanics</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-summary" id="quickSummary">
+                <h3>🔬 Quick Summary: The Loschmidt Echo</h3>
+                <p><strong>What is it?</strong> A measure of how well a quantum system can return to its original state
+                    after time-reversal.</p>
+                <p><strong>The Process:</strong> 1) System evolves forward → 2) Time reversal applied → 3) Measure how
+                    close we get back to start</p>
+                <p><strong>Key Insight:</strong> Small environmental perturbations prevent perfect reversal, showing why
+                    quantum information is fragile.</p>
+                <p><strong>In this game:</strong> Navigate forward through the maze, then try to retrace your exact path
+                    backward while perturbations interfere!</p>
+            </div>
+        </div>
+
+        <div class="game-controls">
+            <div class="control-group">
+                <label for="mazeSize">Maze Size:</label>
+                <select id="mazeSize">
+                    <option value="10">10x10</option>
+                    <option value="15" selected>15x15</option>
+                    <option value="20">20x20</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="perturbationProb">Perturbation Probability:</label>
+                <input type="range" id="perturbationProb" min="0" max="50" value="10">
+                <span id="perturbationValue">10%</span>
+            </div>
+            <div class="control-group">
+                <label for="maxMoves">Maximum Moves:</label>
+                <input type="number" id="maxMoves" min="10" max="50" value="20">
+            </div>
+            <button id="startGame">Start New Game</button>
+            <button id="restartGame" disabled>Restart</button>
+        </div>
+
+        <div class="game-area">
+            <div class="game-info">
+                <div class="status-panel">
+                    <div class="phase-indicator">
+                        <span class="phase">Phase: <span id="currentPhase">Ready</span></span>
+                    </div>
+                    <div class="move-counter">
+                        <span>Moves: <span id="moveCount">0</span>/<span id="maxMovesDisplay">20</span></span>
+                    </div>
+                    <div class="fidelity-display">
+                        <span>Fidelity: <span id="fidelityScore">--</span></span>
+                    </div>
+                </div>
+                <div class="instructions">
+                    <p id="gameInstructions">Press "Start New Game" to begin your quantum journey!</p>
+                </div>
+            </div>
+
+            <canvas id="gameCanvas" width="600" height="600"></canvas>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color player"></div>
+                    <span>Player (Quantum System)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color wall"></div>
+                    <span>Walls (Boundaries)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color perturbation"></div>
+                    <span>Perturbations (Decoherence)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color path"></div>
+                    <span>Forward Path (Time Evolution)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color target"></div>
+                    <span>Target (Original State)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-panel" id="resultsPanel" style="display: none;">
+            <h3>🎯 Quantum Echo Results</h3>
+            <div class="fidelity-result">
+                <span>Final Fidelity: <span id="finalFidelity">0.00</span></span>
+                <div class="fidelity-bar">
+                    <div class="fidelity-fill" id="fidelityFill"></div>
+                </div>
+            </div>
+            <div class="educational-message" id="educationalMessage">
+                <p>This models the Loschmidt echo: in quantum systems, perfect reversal fails under small perturbations.
+                </p>
+            </div>
+        </div>
+
+        <!-- Tutorial Modal System -->
+        <div class="tutorial-overlay" id="tutorialOverlay" style="display: none;">
+            <div class="tutorial-modal" id="tutorialModal">
+                <div class="tutorial-header">
+                    <h3 id="tutorialTitle">Quantum Tutorial</h3>
+                    <div class="tutorial-progress">
+                        <span id="tutorialStep">1</span> / <span id="tutorialTotal">8</span>
+                    </div>
+                </div>
+                <div class="tutorial-content" id="tutorialContent">
+                    <!-- Content will be dynamically loaded -->
+                </div>
+                <div class="tutorial-controls">
+                    <button id="tutorialPrev" class="tutorial-btn secondary">← Previous</button>
+                    <button id="tutorialNext" class="tutorial-btn primary">Next →</button>
+                    <button id="tutorialSkip" class="tutorial-btn skip">Skip Tutorial</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
